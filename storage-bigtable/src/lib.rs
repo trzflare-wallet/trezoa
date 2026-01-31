@@ -353,7 +353,7 @@ impl LedgerStorage {
         credential_path: Option<String>,
     ) -> Result<Self> {
         let connection =
-            bigtable::BigTableConnection::new("solana-ledger", read_only, timeout, credential_path)
+            bigtable::BigTableConnection::new("trezoa-ledger", read_only, timeout, credential_path)
                 .await?;
         Ok(Self { connection })
     }

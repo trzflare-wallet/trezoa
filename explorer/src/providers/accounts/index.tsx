@@ -1,6 +1,6 @@
 import React from "react";
 import { pubkeyToString } from "utils";
-import { PublicKey, Connection, StakeActivationData } from "@solana/web3.js";
+import { PublicKey, Connection, StakeActivationData } from "@trezoa/web3.js";
 import { useCluster, Cluster } from "../cluster";
 import { HistoryProvider } from "./history";
 import { TokensProvider } from "./tokens";
@@ -26,7 +26,7 @@ import {
   UpgradeableLoaderAccount,
 } from "validators/accounts/upgradeable-program";
 import { RewardsProvider } from "./rewards";
-import { programs, MetadataJson } from "@metaplex/js";
+import { programs, MetadataJson } from "@trezoaplex/js";
 import getEditionInfo, { EditionInfo } from "./utils/getEditionInfo";
 export { useAccountHistory } from "./history";
 
@@ -51,7 +51,7 @@ export type NFTData = {
 };
 
 export type TokenProgramData = {
-  program: "spl-token";
+  program: "tpl-token";
   parsed: TokenAccount;
   nftData?: NFTData;
 };
@@ -237,7 +237,7 @@ async function fetchAccountInfo(
               };
               break;
 
-            case "spl-token":
+            case "tpl-token":
               const parsed = create(info, TokenAccount);
               let nftData;
 
@@ -385,7 +385,7 @@ export function useMintAccountInfo(
     try {
       const data = accountInfo?.data?.details?.data;
       if (!data) return;
-      if (data.program !== "spl-token" || data.parsed.type !== "mint") {
+      if (data.program !== "tpl-token" || data.parsed.type !== "mint") {
         return;
       }
 
@@ -405,7 +405,7 @@ export function useTokenAccountInfo(
   try {
     const data = accountInfo?.data?.details?.data;
     if (!data) return;
-    if (data.program !== "spl-token" || data.parsed.type !== "account") {
+    if (data.program !== "tpl-token" || data.parsed.type !== "account") {
       return;
     }
 

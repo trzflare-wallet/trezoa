@@ -1,11 +1,11 @@
 #pragma once
 /**
- * @brief Solana Cross-Program Invocation
+ * @brief Trezoa Cross-Program Invocation
  */
 
-#include <sol/types.h>
-#include <sol/pubkey.h>
-#include <sol/entrypoint.h>
+#include <trz/types.h>
+#include <trz/pubkey.h>
+#include <trz/entrypoint.h>
 
 #ifdef __cplusplus
 extern "C" {

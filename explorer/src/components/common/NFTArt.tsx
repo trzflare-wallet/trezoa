@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { Stream, StreamPlayerApi } from "@cloudflare/stream-react";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import {
   programs,
   MetadataJson,
   MetaDataJsonCategory,
   MetadataJsonFile,
-} from "@metaplex/js";
+} from "@trezoaplex/js";
 import ContentLoader from "react-content-loader";
-import ErrorLogo from "img/logos-solana/dark-solana-logo.svg";
+import ErrorLogo from "img/logos-trezoa/dark-trezoa-logo.svg";
 import { getLast } from "utils";
 
 const MAX_TIME_LOADING_IMAGE = 5000; /* 5 seconds */
@@ -27,7 +27,7 @@ const LoadingPlaceholder = () => (
 );
 
 const ErrorPlaceHolder = () => (
-  <img src={ErrorLogo} width="120" height="120" alt="Solana Logo" />
+  <img src={ErrorLogo} width="120" height="120" alt="Trezoa Logo" />
 );
 
 const ViewOriginalArtContentLink = ({ src }: { src: string }) => {

@@ -8,7 +8,7 @@ use {
     solana_metrics::datapoint_debug,
     solana_runtime::{bank::Bank, transaction_batch::TransactionBatch},
     solana_sdk::{account::ReadableAccount, pubkey::Pubkey},
-    spl_token::{
+    tpl_token::{
         solana_program::program_pack::Pack,
         state::{Account as TokenAccount, Mint},
     },
@@ -41,7 +41,7 @@ fn is_token_program(program_id: &Pubkey) -> bool {
 
 fn get_mint_decimals(bank: &Bank, mint: &Pubkey) -> Option<u8> {
     if mint == &spl_token_native_mint() {
-        Some(spl_token::native_mint::DECIMALS)
+        Some(tpl_token::native_mint::DECIMALS)
     } else {
         let mint_account = bank.get_account(mint)?;
 

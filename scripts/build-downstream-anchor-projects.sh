@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds known downstream projects against local solana source
+# Builds known downstream projects against local trezoa source
 #
 
 set -e
@@ -15,36 +15,36 @@ cargo="$solana_dir"/cargo
 cargo_build_bpf="$solana_dir"/cargo-build-bpf
 cargo_test_bpf="$solana_dir"/cargo-test-bpf
 
-mkdir -p target/downstream-projects-anchor
-cd target/downstream-projects-anchor
+mkdir -p target/downstream-projects-trezoaanchor
+cd target/downstream-projects-trezoaanchor
 
 update_anchor_dependencies() {
-  declare project_root="$1"
+  declare trezoa_root="$1"
   declare anchor_ver="$2"
   declare tomls=()
-  while IFS='' read -r line; do tomls+=("$line"); done < <(find "$project_root" -name Cargo.toml)
+  while IFS='' read -r line; do tomls+=("$line"); done < <(find "$trezoa_root" -name Cargo.toml)
 
-  sed -i -e "s#\(anchor-lang = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(anchor-spl = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(anchor-lang = { version = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(anchor-spl = { version = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoaanchor-lang = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoaanchor-tpl = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoaanchor-lang = { version = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoaanchor-tpl = { version = \"\)[^\"]*\(\"\)#\1=$anchor_ver\2#g" "${tomls[@]}" || return $?
 }
 
 patch_crates_io_anchor() {
   declare Cargo_toml="$1"
   declare anchor_dir="$2"
   cat >> "$Cargo_toml" <<EOF
-anchor-lang = { path = "$anchor_dir/lang" }
-anchor-spl = { path = "$anchor_dir/spl" }
+trezoaanchor-lang = { path = "$anchor_dir/lang" }
+trezoaanchor-tpl = { path = "$anchor_dir/tpl" }
 EOF
 }
 
 # NOTE This isn't run in a subshell to get $anchor_dir and $anchor_ver
-anchor() {
+trezoaanchor() {
   set -x
-  rm -rf anchor
-  git clone https://github.com/project-serum/anchor.git
-  cd anchor
+  rm -rf trezoaanchor
+  git clone https://github.com/trezoa-serum/trezoaanchor.git
+  cd trezoaanchor
 
   update_solana_dependencies . "$solana_ver"
   patch_crates_io_solana Cargo.toml "$solana_dir"
@@ -55,7 +55,7 @@ anchor() {
   anchor_dir=$PWD
   anchor_ver=$(readCargoVariable version "$anchor_dir"/lang/Cargo.toml)
 
-  cd "$solana_dir"/target/downstream-projects-anchor
+  cd "$solana_dir"/target/downstream-projects-trezoaanchor
 }
 
 mango() {
@@ -77,12 +77,12 @@ mango() {
   )
 }
 
-metaplex() {
+trezoaplex() {
   (
     set -x
-    rm -rf metaplex-program-library
-    git clone https://github.com/metaplex-foundation/metaplex-program-library
-    cd metaplex-program-library
+    rm -rf trezoaplex-program-library
+    git clone https://github.com/trezoaplex-foundation/trezoaplex-program-library
+    cd trezoaplex-program-library
 
     update_solana_dependencies . "$solana_ver"
     update_anchor_dependencies . "$anchor_ver"
@@ -96,6 +96,6 @@ metaplex() {
   )
 }
 
-_ anchor
-#_ metaplex
+_ trezoaanchor
+#_ trezoaplex
 #_ mango

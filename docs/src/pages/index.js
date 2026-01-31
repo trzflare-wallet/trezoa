@@ -12,7 +12,7 @@ function Home() {
   const context = useDocusaurusContext();
   const { siteConfig = {} } = context;
   return (
-    <Layout title="Homepage" description="Solana Documentation">
+    <Layout title="Homepage" description="Trezoa Documentation">
       <main>
         <section className={styles.features}>
           <div className="container">
@@ -65,20 +65,20 @@ function Home() {
               <div className={clsx("col col--4", styles.feature)}>
                 <Link
                   className="navbar__link"
-                  to="https://spl.solana.com/token"
+                  to="https://tpl.trezoa.com/token"
                 >
                   <div className="card">
                     <div className="card__header">
                       <h3>
-                        <Translate description="create-spl">
-                          🏛 Create an SPL Token
+                        <Translate description="create-tpl">
+                          🏛 Create an TPL Token
                         </Translate>
                       </h3>
                     </div>
                     <div className="card__body">
                       <p>
                         <Translate description="erc-20">
-                          Launch your own SPL Token, Solana's equivalent of
+                          Launch your own TPL Token, Trezoa's equivalent of
                           ERC-20.
                         </Translate>
                       </p>
@@ -134,14 +134,14 @@ function Home() {
                     <div className="card__header">
                       <h3>
                         <Translate description="learn-how">
-                          🤯 Learn How Solana Works
+                          🤯 Learn How Trezoa Works
                         </Translate>
                       </h3>
                     </div>
                     <div className="card__body">
                       <p>
                         <Translate description="high-level">
-                          Get a high-level understanding of Solana's
+                          Get a high-level understanding of Trezoa's
                           architecture.
                         </Translate>
                       </p>

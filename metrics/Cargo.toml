@@ -1,12 +1,12 @@
 [package]
-name = "solana-metrics"
+name = "trezoa-metrics"
 version = "1.10.0"
-description = "Solana Metrics"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Metrics"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-metrics"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-metrics"
 edition = "2021"
 
 [dependencies]
@@ -15,7 +15,7 @@ gethostname = "0.2.1"
 lazy_static = "1.4.0"
 log = "0.4.14"
 reqwest = { version = "0.11.6", default-features = false, features = ["blocking", "rustls-tls", "json"] }
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
 
 [dev-dependencies]
 env_logger = "0.9.0"

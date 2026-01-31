@@ -1,12 +1,12 @@
 [package]
-name = "solana-config-program"
+name = "trezoa-config-program"
 version = "1.10.0"
-description = "Solana Config program"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Config program"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-config-program"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-config-program"
 edition = "2021"
 
 [dependencies]
@@ -14,11 +14,11 @@ bincode = "1.3.3"
 chrono = { version = "0.4.11", features = ["serde"] }
 serde = "1.0.133"
 serde_derive = "1.0.103"
-solana-program-runtime = { path = "../../program-runtime", version = "=1.10.0" }
-solana-sdk = { path = "../../sdk", version = "=1.10.0" }
+trezoa-program-runtime = { path = "../../program-runtime", version = "=1.10.0" }
+trezoa-sdk = { path = "../../sdk", version = "=1.10.0" }
 
 [dev-dependencies]
-solana-logger = { path = "../../logger", version = "=1.10.0" }
+trezoa-logger = { path = "../../logger", version = "=1.10.0" }
 
 [lib]
 crate-type = ["lib"]

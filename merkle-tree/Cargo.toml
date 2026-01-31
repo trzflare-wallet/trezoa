@@ -1,16 +1,16 @@
 [package]
-name = "solana-merkle-tree"
+name = "trezoa-merkle-tree"
 version = "1.10.0"
-description = "Solana Merkle Tree"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Merkle Tree"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-merkle-tree"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-merkle-tree"
 edition = "2021"
 
 [dependencies]
-solana-program = { path = "../sdk/program", version = "=1.10.0" }
+trezoa-program = { path = "../sdk/program", version = "=1.10.0" }
 fast-math = "0.1"
 
 # This can go once the BPF toolchain target Rust 1.42.0+

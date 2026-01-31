@@ -387,7 +387,7 @@ pub fn retransmitter(
         .build()
         .unwrap();
     Builder::new()
-        .name("solana-retransmitter".to_string())
+        .name("trezoa-retransmitter".to_string())
         .spawn(move || {
             trace!("retransmitter started");
             loop {

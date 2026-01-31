@@ -1,11 +1,11 @@
 [package]
-name = "solana-transaction-status"
+name = "trezoa-transaction-status"
 version = "1.10.0"
-description = "Solana transaction status types"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-transaction-status"
+description = "Trezoa transaction status types"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-transaction-status"
 license = "Apache-2.0"
 edition = "2021"
 
@@ -19,15 +19,15 @@ log = "0.4.14"
 serde = "1.0.133"
 serde_derive = "1.0.103"
 serde_json = "1.0.74"
-solana-account-decoder = { path = "../account-decoder", version = "=1.10.0" }
-solana-measure = { path = "../measure", version = "=1.10.0" }
-solana-metrics = { path = "../metrics", version = "=1.10.0" }
-solana-runtime = { path = "../runtime", version = "=1.10.0" }
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
-solana-vote-program = { path = "../programs/vote", version = "=1.10.0" }
-spl-associated-token-account = { version = "=1.0.3", features = ["no-entrypoint"] }
-spl-memo = { version = "=3.0.1", features = ["no-entrypoint"] }
-spl-token = { version = "=3.2.0", features = ["no-entrypoint"] }
+trezoa-account-decoder = { path = "../account-decoder", version = "=1.10.0" }
+trezoa-measure = { path = "../measure", version = "=1.10.0" }
+trezoa-metrics = { path = "../metrics", version = "=1.10.0" }
+trezoa-runtime = { path = "../runtime", version = "=1.10.0" }
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-vote-program = { path = "../programs/vote", version = "=1.10.0" }
+tpl-associated-token-account = { version = "=1.0.3", features = ["no-entrypoint"] }
+tpl-memo = { version = "=3.0.1", features = ["no-entrypoint"] }
+tpl-token = { version = "=3.2.0", features = ["no-entrypoint"] }
 thiserror = "1.0"
 
 [package.metadata.docs.rs]

@@ -259,13 +259,13 @@ pub fn run(ledger_path: &Path, metadata: AdminRpcRequestMetadata) {
     let admin_rpc_path = admin_rpc_path(ledger_path);
 
     let event_loop = tokio::runtime::Builder::new_multi_thread()
-        .thread_name("sol-adminrpc-el")
+        .thread_name("trz-adminrpc-el")
         .enable_all()
         .build()
         .unwrap();
 
     Builder::new()
-        .name("solana-adminrpc".to_string())
+        .name("trezoa-adminrpc".to_string())
         .spawn(move || {
             let mut io = MetaIoHandler::default();
             io.extend_with(AdminRpcImpl.to_delegate());

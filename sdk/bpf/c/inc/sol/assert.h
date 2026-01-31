@@ -1,9 +1,9 @@
 #pragma once
 /**
- * @brief Solana assert and panic utilities
+ * @brief Trezoa assert and panic utilities
  */
 
-#include <sol/types.h>
+#include <trz/types.h>
 
 #ifdef __cplusplus
 extern "C" {

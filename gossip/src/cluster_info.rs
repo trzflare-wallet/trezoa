@@ -1709,7 +1709,7 @@ impl ClusterInfo {
             .build()
             .unwrap();
         Builder::new()
-            .name("solana-gossip".to_string())
+            .name("trezoa-gossip".to_string())
             .spawn(move || {
                 let mut last_push = timestamp();
                 let mut last_contact_info_trace = timestamp();
@@ -2596,11 +2596,11 @@ impl ClusterInfo {
         let recycler = PacketBatchRecycler::default();
         let thread_pool = ThreadPoolBuilder::new()
             .num_threads(get_thread_count().min(8))
-            .thread_name(|i| format!("sol-gossip-work-{}", i))
+            .thread_name(|i| format!("trz-gossip-work-{}", i))
             .build()
             .unwrap();
         Builder::new()
-            .name("solana-listen".to_string())
+            .name("trezoa-listen".to_string())
             .spawn(move || {
                 while !exit.load(Ordering::Relaxed) {
                     if let Err(err) = self.run_listen(
@@ -2714,13 +2714,13 @@ pub fn compute_retransmit_peers<T: Copy>(
     // ...
     // Each layer is divided into neighborhoods of fanout nodes each.
     let offset = index % fanout; // Node's index within its neighborhood.
-    let anchor = index - offset; // First node in the neighborhood.
-    let neighbors = (anchor..)
+    let trezoaanchor = index - offset; // First node in the neighborhood.
+    let neighbors = (trezoaanchor..)
         .take(fanout)
         .map(|i| nodes.get(i).copied())
         .while_some()
         .collect();
-    let children = ((anchor + 1) * fanout + offset..)
+    let children = ((trezoaanchor + 1) * fanout + offset..)
         .step_by(fanout)
         .take(fanout)
         .map(|i| nodes.get(i).copied())

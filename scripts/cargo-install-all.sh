@@ -73,29 +73,29 @@ if [[ $CI_OS_NAME = windows ]]; then
   BINS=(
     cargo-build-bpf
     cargo-test-bpf
-    solana
-    solana-install
-    solana-install-init
-    solana-keygen
-    solana-stake-accounts
-    solana-test-validator
-    solana-tokens
+    trezoa
+    trezoa-install
+    trezoa-install-init
+    trezoa-keygen
+    trezoa-stake-accounts
+    trezoa-test-validator
+    trezoa-tokens
   )
 else
   ./fetch-perf-libs.sh
 
   BINS=(
-    solana
-    solana-bench-tps
-    solana-faucet
-    solana-gossip
-    solana-install
-    solana-keygen
-    solana-ledger-tool
-    solana-log-analyzer
-    solana-net-shaper
-    solana-sys-tuner
-    solana-validator
+    trezoa
+    trezoa-bench-tps
+    trezoa-faucet
+    trezoa-gossip
+    trezoa-install
+    trezoa-keygen
+    trezoa-ledger-tool
+    trezoa-log-analyzer
+    trezoa-net-shaper
+    trezoa-sys-tuner
+    trezoa-validator
     rbpf-cli
   )
 
@@ -104,18 +104,18 @@ else
     BINS+=(
       cargo-build-bpf
       cargo-test-bpf
-      solana-dos
-      solana-install-init
-      solana-stake-accounts
-      solana-test-validator
-      solana-tokens
-      solana-watchtower
+      trezoa-dos
+      trezoa-install-init
+      trezoa-stake-accounts
+      trezoa-test-validator
+      trezoa-tokens
+      trezoa-watchtower
     )
   fi
 
-  #XXX: Ensure `solana-genesis` is built LAST!
-  # See https://github.com/solana-labs/solana/issues/5826
-  BINS+=(solana-genesis)
+  #XXX: Ensure `trezoa-genesis` is built LAST!
+  # See https://github.com/trezoa-team/trezoa/issues/5826
+  BINS+=(trezoa-genesis)
 fi
 
 binArgs=()
@@ -130,10 +130,10 @@ mkdir -p "$installDir/bin"
   # shellcheck disable=SC2086 # Don't want to double quote $rust_version
   "$cargo" $maybeRustVersion build $maybeReleaseFlag "${binArgs[@]}"
 
-  # Exclude `spl-token` binary for net.sh builds
+  # Exclude `tpl-token` binary for net.sh builds
   if [[ -z "$validatorOnly" ]]; then
     # shellcheck disable=SC2086 # Don't want to double quote $rust_version
-    "$cargo" $maybeRustVersion install spl-token-cli --root "$installDir"
+    "$cargo" $maybeRustVersion install tpl-token-cli --root "$installDir"
   fi
 )
 

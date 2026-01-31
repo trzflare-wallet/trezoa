@@ -1,12 +1,12 @@
 [package]
-name = "solana-logger"
+name = "trezoa-logger"
 version = "1.10.0"
-description = "Solana Logger"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Logger"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-logger"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-logger"
 edition = "2021"
 
 [dependencies]

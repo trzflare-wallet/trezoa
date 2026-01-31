@@ -1,12 +1,12 @@
 [package]
-name = "solana-download-utils"
+name = "trezoa-download-utils"
 version = "1.10.0"
-description = "Solana Download Utils"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Download Utils"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-download-utils"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-download-utils"
 edition = "2021"
 
 [dependencies]
@@ -14,8 +14,8 @@ console = "0.15.0"
 indicatif = "0.16.2"
 log = "0.4.14"
 reqwest = { version = "0.11.6", default-features = false, features = ["blocking", "rustls-tls", "json"] }
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
-solana-runtime = { path = "../runtime", version = "=1.10.0" }
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-runtime = { path = "../runtime", version = "=1.10.0" }
 
 [lib]
 crate-type = ["lib"]

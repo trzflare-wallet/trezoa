@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 
-import { decodeInstruction, MARKETS } from "@project-serum/serum";
+import { decodeInstruction, MARKETS } from "@trezoa-serum/serum";
 import {
   AccountMeta,
   PublicKey,
   TransactionInstruction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { enums, number, type, Infer, create } from "superstruct";
 import { BigNumFromString } from "validators/bignum";
 

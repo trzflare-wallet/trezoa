@@ -348,14 +348,14 @@ pub fn main() {
         SocketAddr::new(rpc_bind_address, rpc_port + 1),
         // If additional ports are added, +2 needs to be skipped to avoid a conflict with
         // the websocket port (which is +2) in web3.js This odd port shifting is tracked at
-        // https://github.com/solana-labs/solana/issues/12250
+        // https://github.com/trezoa-team/trezoa/issues/12250
     );
 
     let logfile = {
         let logfile = matches
             .value_of("logfile")
             .map(|s| s.into())
-            .unwrap_or_else(|| format!("solana-replica-node-{}.log", identity_keypair.pubkey()));
+            .unwrap_or_else(|| format!("trezoa-replica-node-{}.log", identity_keypair.pubkey()));
 
         if logfile == "-" {
             None

@@ -1109,7 +1109,7 @@ dependencies = [
  "futures-sink",
  "futures-task",
  "memchr",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "pin-utils",
  "slab",
 ]
@@ -1337,7 +1337,7 @@ dependencies = [
  "httparse",
  "httpdate",
  "itoa 0.4.5",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "socket2",
  "tokio",
  "tower-service",
@@ -1848,7 +1848,7 @@ dependencies = [
  "js-sys",
  "lazy_static",
  "percent-encoding",
- "pin-project",
+ "pin-trezoa",
  "rand 0.8.2",
  "thiserror",
 ]
@@ -1927,16 +1927,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d4fd5641d01c8f18a23da7b6fe29298ff4b55afcccdf78973b24cf3175fee32e"
 
 [[package]]
-name = "pin-project"
+name = "pin-trezoa"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96fa8ebb90271c4477f144354485b8068bd8f6b78b428b01ba892ca26caf0b63"
 dependencies = [
- "pin-project-internal",
+ "pin-trezoa-internal",
 ]
 
 [[package]]
-name = "pin-project-internal"
+name = "pin-trezoa-internal"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "758669ae3558c6f74bd2a18b41f7ac0b5a195aea6639d6a9b5e5d1ad5ba24c0b"
@@ -1947,7 +1947,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pin-project-lite"
+name = "pin-trezoa-lite"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d31d11c69a6b52a174b42bdc0c30e5e11670f90788b2c471c31c1d17d449443"
@@ -2254,7 +2254,7 @@ dependencies = [
  "log",
  "mime",
  "percent-encoding",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "rustls 0.19.0",
  "serde",
  "serde_json",
@@ -2607,7 +2607,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-account-decoder"
+name = "trezoa-account-decoder"
 version = "1.10.0"
 dependencies = [
  "Inflector",
@@ -2619,16 +2619,16 @@ dependencies = [
  "serde",
  "serde_derive",
  "serde_json",
- "solana-config-program",
- "solana-sdk",
- "solana-vote-program",
- "spl-token",
+ "trezoa-config-program",
+ "trezoa-sdk",
+ "trezoa-vote-program",
+ "tpl-token",
  "thiserror",
  "zstd",
 ]
 
 [[package]]
-name = "solana-address-lookup-table-program"
+name = "trezoa-address-lookup-table-program"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -2638,22 +2638,22 @@ dependencies = [
  "num-traits",
  "rustc_version 0.4.0",
  "serde",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-program-runtime",
- "solana-sdk",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-banks-client"
+name = "trezoa-banks-client"
 version = "1.10.0"
 dependencies = [
  "borsh",
  "futures",
- "solana-banks-interface",
- "solana-program 1.10.0",
- "solana-sdk",
+ "trezoa-banks-interface",
+ "trezoa-program 1.10.0",
+ "trezoa-sdk",
  "tarpc",
  "thiserror",
  "tokio",
@@ -2661,25 +2661,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-banks-interface"
+name = "trezoa-banks-interface"
 version = "1.10.0"
 dependencies = [
  "serde",
- "solana-sdk",
+ "trezoa-sdk",
  "tarpc",
 ]
 
 [[package]]
-name = "solana-banks-server"
+name = "trezoa-banks-server"
 version = "1.10.0"
 dependencies = [
  "bincode",
  "crossbeam-channel",
  "futures",
- "solana-banks-interface",
- "solana-runtime",
- "solana-sdk",
- "solana-send-transaction-service",
+ "trezoa-banks-interface",
+ "trezoa-runtime",
+ "trezoa-sdk",
+ "trezoa-send-transaction-service",
  "tarpc",
  "tokio",
  "tokio-serde",
@@ -2687,24 +2687,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-bpf-loader-program"
+name = "trezoa-bpf-loader-program"
 version = "1.10.0"
 dependencies = [
  "bincode",
  "byteorder 1.4.3",
  "libsecp256k1 0.6.0",
  "log",
- "solana-measure",
- "solana-metrics",
- "solana-program-runtime",
- "solana-sdk",
- "solana-zk-token-sdk",
+ "trezoa-measure",
+ "trezoa-metrics",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
+ "trezoa-zk-token-sdk",
  "solana_rbpf",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-bpf-programs"
+name = "trezoa-bpf-programs"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -2714,362 +2714,362 @@ dependencies = [
  "log",
  "miow",
  "net2",
- "solana-account-decoder",
- "solana-bpf-loader-program",
- "solana-bpf-rust-invoke",
- "solana-bpf-rust-realloc",
- "solana-bpf-rust-realloc-invoke",
- "solana-cli-output",
- "solana-logger 1.10.0",
- "solana-measure",
- "solana-program-runtime",
- "solana-runtime",
- "solana-sdk",
- "solana-transaction-status",
+ "trezoa-account-decoder",
+ "trezoa-bpf-loader-program",
+ "trezoa-bpf-rust-invoke",
+ "trezoa-bpf-rust-realloc",
+ "trezoa-bpf-rust-realloc-invoke",
+ "trezoa-cli-output",
+ "trezoa-logger 1.10.0",
+ "trezoa-measure",
+ "trezoa-program-runtime",
+ "trezoa-runtime",
+ "trezoa-sdk",
+ "trezoa-transaction-status",
  "solana_rbpf",
  "walkdir",
 ]
 
 [[package]]
-name = "solana-bpf-rust-128bit"
+name = "trezoa-bpf-rust-128bit"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-128bit-dep",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-128bit-dep",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-128bit-dep"
+name = "trezoa-bpf-rust-128bit-dep"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-alloc"
+name = "trezoa-bpf-rust-alloc"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-call-depth"
+name = "trezoa-bpf-rust-call-depth"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-caller-access"
+name = "trezoa-bpf-rust-caller-access"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-custom-heap"
+name = "trezoa-bpf-rust-custom-heap"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-dep-crate"
+name = "trezoa-bpf-rust-dep-crate"
 version = "1.10.0"
 dependencies = [
  "byteorder 1.4.3",
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-deprecated-loader"
+name = "trezoa-bpf-rust-deprecated-loader"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-dup-accounts"
+name = "trezoa-bpf-rust-dup-accounts"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-error-handling"
+name = "trezoa-bpf-rust-error-handling"
 version = "1.10.0"
 dependencies = [
  "num-derive",
  "num-traits",
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-bpf-rust-external-spend"
+name = "trezoa-bpf-rust-external-spend"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-finalize"
+name = "trezoa-bpf-rust-finalize"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-instruction-introspection"
+name = "trezoa-bpf-rust-instruction-introspection"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-invoke"
+name = "trezoa-bpf-rust-invoke"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-invoked",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-invoked",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-invoke-and-error"
+name = "trezoa-bpf-rust-invoke-and-error"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-invoke-and-ok"
+name = "trezoa-bpf-rust-invoke-and-ok"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-invoke-and-return"
+name = "trezoa-bpf-rust-invoke-and-return"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-invoked"
+name = "trezoa-bpf-rust-invoked"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-iter"
+name = "trezoa-bpf-rust-iter"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-log-data"
+name = "trezoa-bpf-rust-log-data"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-many-args"
+name = "trezoa-bpf-rust-many-args"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-many-args-dep",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-many-args-dep",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-many-args-dep"
+name = "trezoa-bpf-rust-many-args-dep"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-mem"
+name = "trezoa-bpf-rust-mem"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
- "solana-program-runtime",
- "solana-program-test",
- "solana-sdk",
+ "trezoa-program 1.10.0",
+ "trezoa-program-runtime",
+ "trezoa-program-test",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-bpf-rust-membuiltins"
+name = "trezoa-bpf-rust-membuiltins"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-mem",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-mem",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-noop"
+name = "trezoa-bpf-rust-noop"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-panic"
+name = "trezoa-bpf-rust-panic"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-param-passing"
+name = "trezoa-bpf-rust-param-passing"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-param-passing-dep",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-param-passing-dep",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-param-passing-dep"
+name = "trezoa-bpf-rust-param-passing-dep"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-rand"
+name = "trezoa-bpf-rust-rand"
 version = "1.10.0"
 dependencies = [
  "getrandom 0.1.14",
  "rand 0.7.3",
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-realloc"
+name = "trezoa-bpf-rust-realloc"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-realloc-invoke"
+name = "trezoa-bpf-rust-realloc-invoke"
 version = "1.10.0"
 dependencies = [
- "solana-bpf-rust-realloc",
- "solana-program 1.10.0",
+ "trezoa-bpf-rust-realloc",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-ro-account_modify"
+name = "trezoa-bpf-rust-ro-account_modify"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-ro-modify"
+name = "trezoa-bpf-rust-ro-modify"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-sanity"
+name = "trezoa-bpf-rust-sanity"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
- "solana-program-runtime",
- "solana-program-test",
- "solana-sdk",
+ "trezoa-program 1.10.0",
+ "trezoa-program-runtime",
+ "trezoa-program-test",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-bpf-rust-secp256k1-recover"
+name = "trezoa-bpf-rust-secp256k1-recover"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-sha"
+name = "trezoa-bpf-rust-sha"
 version = "1.10.0"
 dependencies = [
  "blake3 1.3.0",
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-spoof1"
+name = "trezoa-bpf-rust-spoof1"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-spoof1-system"
+name = "trezoa-bpf-rust-spoof1-system"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-sysvar"
+name = "trezoa-bpf-rust-sysvar"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
- "solana-program-runtime",
- "solana-program-test",
- "solana-sdk",
+ "trezoa-program 1.10.0",
+ "trezoa-program-runtime",
+ "trezoa-program-test",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-bpf-rust-upgradeable"
+name = "trezoa-bpf-rust-upgradeable"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-upgraded"
+name = "trezoa-bpf-rust-upgraded"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
+ "trezoa-program 1.10.0",
 ]
 
 [[package]]
-name = "solana-bpf-rust-zk_token_elgamal"
+name = "trezoa-bpf-rust-zk_token_elgamal"
 version = "1.10.0"
 dependencies = [
- "solana-program 1.10.0",
- "solana-zk-token-sdk",
+ "trezoa-program 1.10.0",
+ "trezoa-zk-token-sdk",
 ]
 
 [[package]]
-name = "solana-bucket-map"
+name = "trezoa-bucket-map"
 version = "1.10.0"
 dependencies = [
  "log",
  "memmap2 0.5.2",
  "modular-bitfield",
  "rand 0.7.3",
- "solana-measure",
- "solana-sdk",
+ "trezoa-measure",
+ "trezoa-sdk",
  "tempfile",
 ]
 
 [[package]]
-name = "solana-clap-utils"
+name = "trezoa-clap-utils"
 version = "1.10.0"
 dependencies = [
  "chrono",
  "clap",
  "rpassword",
- "solana-perf",
- "solana-remote-wallet",
- "solana-sdk",
+ "trezoa-perf",
+ "trezoa-remote-wallet",
+ "trezoa-sdk",
  "thiserror",
  "tiny-bip39",
  "uriparse",
@@ -3077,7 +3077,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-cli-config"
+name = "trezoa-cli-config"
 version = "1.10.0"
 dependencies = [
  "dirs-next",
@@ -3089,7 +3089,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-cli-output"
+name = "trezoa-cli-output"
 version = "1.10.0"
 dependencies = [
  "Inflector",
@@ -3101,17 +3101,17 @@ dependencies = [
  "indicatif",
  "serde",
  "serde_json",
- "solana-account-decoder",
- "solana-clap-utils",
- "solana-client",
- "solana-sdk",
- "solana-transaction-status",
- "solana-vote-program",
- "spl-memo",
+ "trezoa-account-decoder",
+ "trezoa-clap-utils",
+ "trezoa-client",
+ "trezoa-sdk",
+ "trezoa-transaction-status",
+ "trezoa-vote-program",
+ "tpl-memo",
 ]
 
 [[package]]
-name = "solana-client"
+name = "trezoa-client"
 version = "1.10.0"
 dependencies = [
  "base64 0.13.0",
@@ -3128,15 +3128,15 @@ dependencies = [
  "serde",
  "serde_derive",
  "serde_json",
- "solana-account-decoder",
- "solana-clap-utils",
- "solana-faucet",
- "solana-measure",
- "solana-net-utils",
- "solana-sdk",
- "solana-transaction-status",
- "solana-version",
- "solana-vote-program",
+ "trezoa-account-decoder",
+ "trezoa-clap-utils",
+ "trezoa-faucet",
+ "trezoa-measure",
+ "trezoa-net-utils",
+ "trezoa-sdk",
+ "trezoa-transaction-status",
+ "trezoa-version",
+ "trezoa-vote-program",
  "thiserror",
  "tokio",
  "tungstenite",
@@ -3144,27 +3144,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-compute-budget-program"
+name = "trezoa-compute-budget-program"
 version = "1.10.0"
 dependencies = [
- "solana-program-runtime",
- "solana-sdk",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-config-program"
+name = "trezoa-config-program"
 version = "1.10.0"
 dependencies = [
  "bincode",
  "chrono",
  "serde",
  "serde_derive",
- "solana-program-runtime",
- "solana-sdk",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-faucet"
+name = "trezoa-faucet"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -3174,19 +3174,19 @@ dependencies = [
  "log",
  "serde",
  "serde_derive",
- "solana-clap-utils",
- "solana-cli-config",
- "solana-logger 1.10.0",
- "solana-metrics",
- "solana-sdk",
- "solana-version",
- "spl-memo",
+ "trezoa-clap-utils",
+ "trezoa-cli-config",
+ "trezoa-logger 1.10.0",
+ "trezoa-metrics",
+ "trezoa-sdk",
+ "trezoa-version",
+ "tpl-memo",
  "thiserror",
  "tokio",
 ]
 
 [[package]]
-name = "solana-frozen-abi"
+name = "trezoa-frozen-abi"
 version = "1.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b0b98d31e0662fedf3a1ee30919c655713874d578e19e65affe46109b1b927f9"
@@ -3200,13 +3200,13 @@ dependencies = [
  "serde",
  "serde_derive",
  "sha2 0.9.8",
- "solana-frozen-abi-macro 1.7.6",
- "solana-logger 1.7.6",
+ "trezoa-frozen-abi-macro 1.7.6",
+ "trezoa-logger 1.7.6",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-frozen-abi"
+name = "trezoa-frozen-abi"
 version = "1.10.0"
 dependencies = [
  "bs58 0.4.0",
@@ -3218,12 +3218,12 @@ dependencies = [
  "serde",
  "serde_derive",
  "sha2 0.10.1",
- "solana-frozen-abi-macro 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-frozen-abi-macro"
+name = "trezoa-frozen-abi-macro"
 version = "1.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ceac6e8ad1a784c92ff5f3d6ad68a8d664d389b08055b674c38b2b9abb69e6d4"
@@ -3235,7 +3235,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-frozen-abi-macro"
+name = "trezoa-frozen-abi-macro"
 version = "1.10.0"
 dependencies = [
  "proc-macro2 1.0.24",
@@ -3245,7 +3245,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-logger"
+name = "trezoa-logger"
 version = "1.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec7c514fe57f8c5042fa88c19f5711c67f264db723d9d79379fcb78dd1f09bbf"
@@ -3256,7 +3256,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-logger"
+name = "trezoa-logger"
 version = "1.10.0"
 dependencies = [
  "env_logger 0.9.0",
@@ -3265,15 +3265,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-measure"
+name = "trezoa-measure"
 version = "1.10.0"
 dependencies = [
  "log",
- "solana-sdk",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-metrics"
+name = "trezoa-metrics"
 version = "1.10.0"
 dependencies = [
  "crossbeam-channel",
@@ -3281,11 +3281,11 @@ dependencies = [
  "lazy_static",
  "log",
  "reqwest",
- "solana-sdk",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-net-utils"
+name = "trezoa-net-utils"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -3297,15 +3297,15 @@ dependencies = [
  "serde",
  "serde_derive",
  "socket2",
- "solana-logger 1.10.0",
- "solana-sdk",
- "solana-version",
+ "trezoa-logger 1.10.0",
+ "trezoa-sdk",
+ "trezoa-version",
  "tokio",
  "url",
 ]
 
 [[package]]
-name = "solana-perf"
+name = "trezoa-perf"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -3320,14 +3320,14 @@ dependencies = [
  "rand 0.7.3",
  "rayon",
  "serde",
- "solana-metrics",
- "solana-rayon-threadlimit",
- "solana-sdk",
- "solana-vote-program",
+ "trezoa-metrics",
+ "trezoa-rayon-threadlimit",
+ "trezoa-sdk",
+ "trezoa-vote-program",
 ]
 
 [[package]]
-name = "solana-program"
+name = "trezoa-program"
 version = "1.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bfe6a5dfc5372c0a946018ecdd8115e38af78cea8275bac48cf3d105c6b1fb3"
@@ -3354,15 +3354,15 @@ dependencies = [
  "serde_derive",
  "sha2 0.9.8",
  "sha3 0.9.1",
- "solana-frozen-abi 1.7.6",
- "solana-frozen-abi-macro 1.7.6",
- "solana-logger 1.7.6",
- "solana-sdk-macro 1.7.6",
+ "trezoa-frozen-abi 1.7.6",
+ "trezoa-frozen-abi-macro 1.7.6",
+ "trezoa-logger 1.7.6",
+ "trezoa-sdk-macro 1.7.6",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-program"
+name = "trezoa-program"
 version = "1.10.0"
 dependencies = [
  "base64 0.13.0",
@@ -3394,15 +3394,15 @@ dependencies = [
  "serde_derive",
  "sha2 0.10.1",
  "sha3 0.10.0",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-sdk-macro 1.10.0",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-sdk-macro 1.10.0",
  "thiserror",
  "wasm-bindgen",
 ]
 
 [[package]]
-name = "solana-program-runtime"
+name = "trezoa-program-runtime"
 version = "1.10.0"
 dependencies = [
  "base64 0.13.0",
@@ -3415,15 +3415,15 @@ dependencies = [
  "num-traits",
  "rustc_version 0.4.0",
  "serde",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-measure",
- "solana-sdk",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-measure",
+ "trezoa-sdk",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-program-test"
+name = "trezoa-program-test"
 version = "1.10.0"
 dependencies = [
  "async-trait",
@@ -3432,20 +3432,20 @@ dependencies = [
  "chrono-humanize",
  "log",
  "serde",
- "solana-banks-client",
- "solana-banks-server",
- "solana-bpf-loader-program",
- "solana-logger 1.10.0",
- "solana-program-runtime",
- "solana-runtime",
- "solana-sdk",
- "solana-vote-program",
+ "trezoa-banks-client",
+ "trezoa-banks-server",
+ "trezoa-bpf-loader-program",
+ "trezoa-logger 1.10.0",
+ "trezoa-program-runtime",
+ "trezoa-runtime",
+ "trezoa-sdk",
+ "trezoa-vote-program",
  "thiserror",
  "tokio",
 ]
 
 [[package]]
-name = "solana-rayon-threadlimit"
+name = "trezoa-rayon-threadlimit"
 version = "1.10.0"
 dependencies = [
  "lazy_static",
@@ -3453,7 +3453,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-remote-wallet"
+name = "trezoa-remote-wallet"
 version = "1.10.0"
 dependencies = [
  "console",
@@ -3464,13 +3464,13 @@ dependencies = [
  "parking_lot",
  "qstring",
  "semver 1.0.4",
- "solana-sdk",
+ "trezoa-sdk",
  "thiserror",
  "uriparse",
 ]
 
 [[package]]
-name = "solana-runtime"
+name = "trezoa-runtime"
 version = "1.10.0"
 dependencies = [
  "arrayref",
@@ -3500,21 +3500,21 @@ dependencies = [
  "rustc_version 0.4.0",
  "serde",
  "serde_derive",
- "solana-address-lookup-table-program",
- "solana-bucket-map",
- "solana-compute-budget-program",
- "solana-config-program",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-measure",
- "solana-metrics",
- "solana-program-runtime",
- "solana-rayon-threadlimit",
- "solana-sdk",
- "solana-stake-program",
- "solana-vote-program",
- "solana-zk-token-proof-program",
- "solana-zk-token-sdk",
+ "trezoa-address-lookup-table-program",
+ "trezoa-bucket-map",
+ "trezoa-compute-budget-program",
+ "trezoa-config-program",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-measure",
+ "trezoa-metrics",
+ "trezoa-program-runtime",
+ "trezoa-rayon-threadlimit",
+ "trezoa-sdk",
+ "trezoa-stake-program",
+ "trezoa-vote-program",
+ "trezoa-zk-token-proof-program",
+ "trezoa-zk-token-sdk",
  "symlink",
  "tar",
  "tempfile",
@@ -3523,7 +3523,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-sdk"
+name = "trezoa-sdk"
 version = "1.10.0"
 dependencies = [
  "assert_matches",
@@ -3561,18 +3561,18 @@ dependencies = [
  "serde_json",
  "sha2 0.10.1",
  "sha3 0.10.0",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-logger 1.10.0",
- "solana-program 1.10.0",
- "solana-sdk-macro 1.10.0",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-logger 1.10.0",
+ "trezoa-program 1.10.0",
+ "trezoa-sdk-macro 1.10.0",
  "thiserror",
  "uriparse",
  "wasm-bindgen",
 ]
 
 [[package]]
-name = "solana-sdk-macro"
+name = "trezoa-sdk-macro"
 version = "1.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "84710ce45a21cccd9f2b09d8e9aad529080bb2540f27b1253874b6e732b465b9"
@@ -3585,7 +3585,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-sdk-macro"
+name = "trezoa-sdk-macro"
 version = "1.10.0"
 dependencies = [
  "bs58 0.4.0",
@@ -3596,18 +3596,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-send-transaction-service"
+name = "trezoa-send-transaction-service"
 version = "1.10.0"
 dependencies = [
  "crossbeam-channel",
  "log",
- "solana-metrics",
- "solana-runtime",
- "solana-sdk",
+ "trezoa-metrics",
+ "trezoa-runtime",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-stake-program"
+name = "trezoa-stake-program"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -3617,18 +3617,18 @@ dependencies = [
  "rustc_version 0.4.0",
  "serde",
  "serde_derive",
- "solana-config-program",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-metrics",
- "solana-program-runtime",
- "solana-sdk",
- "solana-vote-program",
+ "trezoa-config-program",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-metrics",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
+ "trezoa-vote-program",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-transaction-status"
+name = "trezoa-transaction-status"
 version = "1.10.0"
 dependencies = [
  "Inflector",
@@ -3640,33 +3640,33 @@ dependencies = [
  "serde",
  "serde_derive",
  "serde_json",
- "solana-account-decoder",
- "solana-measure",
- "solana-metrics",
- "solana-runtime",
- "solana-sdk",
- "solana-vote-program",
- "spl-associated-token-account",
- "spl-memo",
- "spl-token",
+ "trezoa-account-decoder",
+ "trezoa-measure",
+ "trezoa-metrics",
+ "trezoa-runtime",
+ "trezoa-sdk",
+ "trezoa-vote-program",
+ "tpl-associated-token-account",
+ "tpl-memo",
+ "tpl-token",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-version"
+name = "trezoa-version"
 version = "1.10.0"
 dependencies = [
  "log",
  "rustc_version 0.4.0",
  "serde",
  "serde_derive",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-sdk",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-sdk",
 ]
 
 [[package]]
-name = "solana-vote-program"
+name = "trezoa-vote-program"
 version = "1.10.0"
 dependencies = [
  "bincode",
@@ -3676,29 +3676,29 @@ dependencies = [
  "rustc_version 0.4.0",
  "serde",
  "serde_derive",
- "solana-frozen-abi 1.10.0",
- "solana-frozen-abi-macro 1.10.0",
- "solana-metrics",
- "solana-program-runtime",
- "solana-sdk",
+ "trezoa-frozen-abi 1.10.0",
+ "trezoa-frozen-abi-macro 1.10.0",
+ "trezoa-metrics",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-zk-token-proof-program"
+name = "trezoa-zk-token-proof-program"
 version = "1.10.0"
 dependencies = [
  "bytemuck",
  "getrandom 0.1.14",
  "num-derive",
  "num-traits",
- "solana-program-runtime",
- "solana-sdk",
- "solana-zk-token-sdk",
+ "trezoa-program-runtime",
+ "trezoa-sdk",
+ "trezoa-zk-token-sdk",
 ]
 
 [[package]]
-name = "solana-zk-token-sdk"
+name = "trezoa-zk-token-sdk"
 version = "1.10.0"
 dependencies = [
  "aes-gcm-siv",
@@ -3718,8 +3718,8 @@ dependencies = [
  "serde",
  "serde_json",
  "sha3 0.9.1",
- "solana-program 1.10.0",
- "solana-sdk",
+ "trezoa-program 1.10.0",
+ "trezoa-sdk",
  "subtle",
  "thiserror",
  "zeroize",
@@ -3751,26 +3751,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e63cff320ae2c57904679ba7cb63280a3dc4613885beafb148ee7bf9aa9042d"
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "393e2240d521c3dd770806bff25c2c00d761ac962be106e14e22dd912007f428"
 dependencies = [
- "solana-program 1.7.6",
- "spl-token",
+ "trezoa-program 1.7.6",
+ "tpl-token",
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"
 dependencies = [
- "solana-program 1.7.6",
+ "trezoa-program 1.7.6",
 ]
 
 [[package]]
-name = "spl-token"
+name = "tpl-token"
 version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93bfdd5bd7c869cb565c7d7635c4fafe189b988a0bdef81063cd9585c6b8dc01"
@@ -3779,7 +3779,7 @@ dependencies = [
  "num-derive",
  "num-traits",
  "num_enum",
- "solana-program 1.7.6",
+ "trezoa-program 1.7.6",
  "thiserror",
 ]
 
@@ -3869,7 +3869,7 @@ dependencies = [
  "futures",
  "humantime",
  "opentelemetry",
- "pin-project",
+ "pin-trezoa",
  "rand 0.8.2",
  "serde",
  "static_assertions",
@@ -4021,7 +4021,7 @@ dependencies = [
  "num_cpus",
  "once_cell",
  "parking_lot",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "signal-hook-registry",
  "tokio-macros",
  "winapi",
@@ -4060,7 +4060,7 @@ dependencies = [
  "educe",
  "futures-core",
  "futures-sink",
- "pin-project",
+ "pin-trezoa",
  "serde",
  "serde_json",
 ]
@@ -4072,7 +4072,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "50145484efff8818b5ccd256697f36863f587da82cf8b409c53adf1e840798e3"
 dependencies = [
  "futures-core",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "tokio",
 ]
 
@@ -4086,7 +4086,7 @@ dependencies = [
  "futures-core",
  "futures-sink",
  "log",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "slab",
  "tokio",
 ]
@@ -4114,7 +4114,7 @@ checksum = "375a639232caf30edfc78e8d89b2d4c375515393e7af7e16f01cd96917fb2105"
 dependencies = [
  "cfg-if 1.0.0",
  "log",
- "pin-project-lite",
+ "pin-trezoa-lite",
  "tracing-attributes",
  "tracing-core",
 ]

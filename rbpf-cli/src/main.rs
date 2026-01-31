@@ -52,9 +52,9 @@ fn load_accounts(path: &Path) -> Result<Input> {
 
 fn main() {
     solana_logger::setup();
-    let matches = App::new("Solana BPF CLI")
+    let matches = App::new("Trezoa BPF CLI")
         .version(crate_version!())
-        .author("Solana Maintainers <maintainers@solana.foundation>")
+        .author("Trezoa Maintainers <maintainers@trezoa.foundation>")
         .about(
             r##"CLI to test and analyze eBPF programs.
 

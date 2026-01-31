@@ -225,7 +225,7 @@ impl SigVerifyStage {
         let mut stats = SigVerifierStats::default();
         let mut last_print = Instant::now();
         Builder::new()
-            .name("solana-verifier".to_string())
+            .name("trezoa-verifier".to_string())
             .spawn(move || loop {
                 if let Err(e) =
                     Self::verifier(&packet_receiver, &verified_sender, &verifier, &mut stats)

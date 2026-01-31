@@ -1,6 +1,6 @@
 import bs58 from 'bs58';
 import {Buffer} from 'buffer';
-import {Token, u64} from '@solana/spl-token';
+import {Token, u64} from '@trezoa/tpl-token';
 import {expect, use} from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
@@ -103,7 +103,7 @@ describe('Connection', () => {
       await mockRpcResponse({
         method: 'getVersion',
         params: [],
-        value: {'solana-core': '0.20.4'},
+        value: {'trezoa-core': '0.20.4'},
         withHeaders: headers,
       });
 
@@ -123,7 +123,7 @@ describe('Connection', () => {
       await mockRpcResponse({
         method: 'getVersion',
         params: [],
-        value: {'solana-core': '0.20.4'},
+        value: {'trezoa-core': '0.20.4'},
         withHeaders: {
           Authorization: 'Bearer 123',
         },
@@ -1838,7 +1838,7 @@ describe('Connection', () => {
         params: [confirmedTransaction, {encoding: 'jsonParsed'}],
         value: getMockData({
           parsed: {},
-          program: 'spl-token',
+          program: 'tpl-token',
           programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
         }),
       });
@@ -2535,7 +2535,7 @@ describe('Connection', () => {
         expect(signatures[0]).to.eq(testSignature);
         const ix = message.instructions[0];
         if ('parsed' in ix) {
-          expect(ix.program).to.eq('spl-token');
+          expect(ix.program).to.eq('tpl-token');
           expect(ix.programId).to.eql(TOKEN_PROGRAM_ID);
         } else {
           expect('parsed' in ix).to.be.true;
@@ -2571,7 +2571,7 @@ describe('Connection', () => {
           if (Buffer.isBuffer(data)) {
             expect(Buffer.isBuffer(data)).to.eq(false);
           } else {
-            expect(data.program).to.eq('spl-token');
+            expect(data.program).to.eq('tpl-token');
             expect(data.parsed).to.be.ok;
           }
         }
@@ -2588,7 +2588,7 @@ describe('Connection', () => {
             expect(Buffer.isBuffer(data)).to.eq(false);
           } else {
             expect(data.parsed).to.be.ok;
-            expect(data.program).to.eq('spl-token');
+            expect(data.program).to.eq('tpl-token');
           }
         });
       });
@@ -2606,7 +2606,7 @@ describe('Connection', () => {
             expect(Buffer.isBuffer(data)).to.eq(false);
           } else {
             expect(data.parsed).to.be.ok;
-            expect(data.program).to.eq('spl-token');
+            expect(data.program).to.eq('tpl-token');
           }
         });
       });
@@ -2796,11 +2796,11 @@ describe('Connection', () => {
     await mockRpcResponse({
       method: 'getVersion',
       params: [],
-      value: {'solana-core': '0.20.4'},
+      value: {'trezoa-core': '0.20.4'},
     });
 
     const version = await connection.getVersion();
-    expect(version['solana-core']).to.be.ok;
+    expect(version['trezoa-core']).to.be.ok;
   });
 
   it('getGenesisHash', async () => {
@@ -3395,9 +3395,9 @@ describe('Connection', () => {
     });
 
     it('https request', async () => {
-      const connection = new Connection('https://api.mainnet-beta.solana.com');
+      const connection = new Connection('https://api.mainnet-beta.trezoa.com');
       const version = await connection.getVersion();
-      expect(version['solana-core']).to.be.ok;
+      expect(version['trezoa-core']).to.be.ok;
     });
   }
 });

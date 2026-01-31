@@ -43,7 +43,7 @@ use {
 
 /* 10,000 was derived empirically by watching the size
  * of the rocksdb/ directory self-limit itself to the
- * 40MB-150MB range when running `solana-test-validator`
+ * 40MB-150MB range when running `trezoa-test-validator`
  */
 const DEFAULT_MAX_LEDGER_SHREDS: u64 = 10_000;
 
@@ -62,7 +62,7 @@ fn main() {
     let default_limit_ledger_size = DEFAULT_MAX_LEDGER_SHREDS.to_string();
     let default_faucet_sol = DEFAULT_FAUCET_SOL.to_string();
 
-    let matches = App::new("solana-test-validator")
+    let matches = App::new("trezoa-test-validator")
         .about("Test Validator")
         .version(solana_version::version!())
         .arg({
@@ -86,7 +86,7 @@ fn main() {
                 .takes_value(true)
                 .validator(is_url_or_moniker)
                 .help(
-                    "URL for Solana's JSON RPC or moniker (or their first letter): \
+                    "URL for Trezoa's JSON RPC or moniker (or their first letter): \
                    [mainnet-beta, testnet, devnet, localhost]",
                 ),
         )
@@ -176,7 +176,7 @@ fn main() {
                 .number_of_values(2)
                 .multiple(true)
                 .help(
-                    "Load an account from the provided JSON file (see `solana account --help` on how to dump \
+                    "Load an account from the provided JSON file (see `trezoa account --help` on how to dump \
                         an account to file). Files are searched for relatively to CWD and tests/fixtures. \
                         If the ledger already exists then this parameter is silently ignored",
                 ),
@@ -288,12 +288,12 @@ fn main() {
         )
         .arg(
             Arg::with_name("faucet_sol")
-                .long("faucet-sol")
+                .long("faucet-trz")
                 .takes_value(true)
-                .value_name("SOL")
+                .value_name("TRZ")
                 .default_value(default_faucet_sol.as_str())
                 .help(
-                    "Give the faucet address this much SOL in genesis. \
+                    "Give the faucet address this much TRZ in genesis. \
                      If the ledger already exists then this parameter is silently ignored",
                 ),
         )
@@ -540,7 +540,7 @@ fn main() {
             ("account", "--account"),
             ("mint_address", "--mint"),
             ("slots_per_epoch", "--slots-per-epoch"),
-            ("faucet_sol", "--faucet-sol"),
+            ("faucet_sol", "--faucet-trz"),
         ] {
             if matches.is_present(name) {
                 println!("{} argument ignored, ledger already exists", long);
@@ -549,7 +549,7 @@ fn main() {
     } else if random_mint {
         println_name_value(
             "\nNotice!",
-            "No wallet available. `solana airdrop` localnet SOL after creating one\n",
+            "No wallet available. `trezoa airdrop` localnet TRZ after creating one\n",
         );
     }
 

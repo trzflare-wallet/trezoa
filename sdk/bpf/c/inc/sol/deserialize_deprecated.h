@@ -1,12 +1,12 @@
 #pragma once
 /**
- * @brief Solana deprecated BPF loader deserializer to be used when deploying
+ * @brief Trezoa deprecated BPF loader deserializer to be used when deploying
  * a program with `BPFLoader1111111111111111111111111111111111`
  */
 
- #include <sol/types.h>
- #include <sol/pubkey.h>
- #include <sol/entrypoint.h>
+ #include <trz/types.h>
+ #include <trz/pubkey.h>
+ #include <trz/entrypoint.h>
 
 #ifdef __cplusplus
 extern "C" {

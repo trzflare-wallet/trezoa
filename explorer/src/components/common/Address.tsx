@@ -1,13 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import { clusterPath } from "utils/url";
 import { displayAddress } from "utils/tx";
 import { useCluster } from "providers/cluster";
 import { Copyable } from "./Copyable";
 import { useTokenRegistry } from "providers/mints/token-registry";
 import { useState, useEffect } from "react";
-import { Connection, programs } from "@metaplex/js";
+import { Connection, programs } from "@trezoaplex/js";
 
 type Props = {
   pubkey: PublicKey;

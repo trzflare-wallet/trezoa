@@ -1,12 +1,12 @@
 [package]
-name = "solana-bpf-rust-invoked"
+name = "trezoa-bpf-rust-invoked"
 version = "1.10.0"
-description = "Solana BPF test program written in Rust"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa BPF test program written in Rust"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-bpf-rust-invoked"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-bpf-rust-invoked"
 edition = "2021"
 
 [features]
@@ -14,7 +14,7 @@ default = ["program"]
 program = []
 
 [dependencies]
-solana-program = { path = "../../../../sdk/program", version = "=1.10.0" }
+trezoa-program = { path = "../../../../sdk/program", version = "=1.10.0" }
 
 [lib]
 crate-type = ["lib", "cdylib"]

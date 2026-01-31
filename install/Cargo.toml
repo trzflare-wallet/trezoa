@@ -1,13 +1,13 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2021"
-name = "solana-install"
-description = "The solana cluster software installer"
+name = "trezoa-install"
+description = "The trezoa cluster software installer"
 version = "1.10.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-install"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-install"
 
 [dependencies]
 atty = "0.2.11"
@@ -25,12 +25,12 @@ nix = "0.23.1"
 reqwest = { version = "0.11.6", default-features = false, features = ["blocking", "rustls-tls", "json"] }
 serde = { version = "1.0.133", features = ["derive"] }
 serde_yaml = "0.8.23"
-solana-clap-utils = { path = "../clap-utils", version = "=1.10.0" }
-solana-client = { path = "../client", version = "=1.10.0" }
-solana-config-program = { path = "../programs/config", version = "=1.10.0" }
-solana-logger = { path = "../logger", version = "=1.10.0" }
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
-solana-version = { path = "../version", version = "=1.10.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "=1.10.0" }
+trezoa-client = { path = "../client", version = "=1.10.0" }
+trezoa-config-program = { path = "../programs/config", version = "=1.10.0" }
+trezoa-logger = { path = "../logger", version = "=1.10.0" }
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-version = { path = "../version", version = "=1.10.0" }
 semver = "1.0.4"
 tar = "0.4.38"
 tempfile = "3.3.0"

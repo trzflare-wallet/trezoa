@@ -75,10 +75,10 @@ _ ci/do-audit.sh
 
 {
   cd programs/bpf
-  for project in rust/*/ ; do
-    echo "+++ do_bpf_checks $project"
+  for trezoa in rust/*/ ; do
+    echo "+++ do_bpf_checks $trezoa"
     (
-      cd "$project"
+      cd "$trezoa"
       _ "$cargo" nightly clippy -- --deny=warnings --allow=clippy::missing_safety_doc
       _ "$cargo" stable fmt -- --check
     )

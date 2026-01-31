@@ -8,7 +8,7 @@ import {
   PublicKey,
   SignatureResult,
   TransactionSignature,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { BpfLoaderDetailsCard } from "components/instruction/bpf-loader/BpfLoaderDetailsCard";
 import { MemoDetailsCard } from "components/instruction/MemoDetailsCard";
 import { SerumDetailsCard } from "components/instruction/SerumDetailsCard";
@@ -167,7 +167,7 @@ function renderInstructionCard({
     };
 
     switch (ix.program) {
-      case "spl-token":
+      case "tpl-token":
         return <TokenDetailsCard {...props} />;
       case "bpf-loader":
         return <BpfLoaderDetailsCard {...props} />;
@@ -177,9 +177,9 @@ function renderInstructionCard({
         return <SystemDetailsCard {...props} />;
       case "stake":
         return <StakeDetailsCard {...props} />;
-      case "spl-memo":
+      case "tpl-memo":
         return <MemoDetailsCard {...props} />;
-      case "spl-associated-token-account":
+      case "tpl-associated-token-account":
         return <AssociatedTokenDetailsCard {...props} />;
       case "vote":
         return <VoteDetailsCard {...props} />;

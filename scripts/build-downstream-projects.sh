@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds known downstream projects against local solana source
+# Builds known downstream projects against local trezoa source
 #
 
 set -e
@@ -22,7 +22,7 @@ example_helloworld() {
   (
     set -x
     rm -rf example-helloworld
-    git clone https://github.com/solana-labs/example-helloworld.git
+    git clone https://github.com/trezoa-team/example-helloworld.git
     cd example-helloworld
 
     update_solana_dependencies src/program-rust "$solana_ver"
@@ -36,12 +36,12 @@ example_helloworld() {
   )
 }
 
-spl() {
+tpl() {
   (
     set -x
-    rm -rf spl
-    git clone https://github.com/solana-labs/solana-program-library.git spl
-    cd spl
+    rm -rf tpl
+    git clone https://github.com/trezoa-team/trezoa-program-library.git tpl
+    cd tpl
 
     ./patch.crates-io.sh "$solana_dir"
 
@@ -56,7 +56,7 @@ serum_dex() {
   (
     set -x
     rm -rf serum-dex
-    git clone https://github.com/project-serum/serum-dex.git
+    git clone https://github.com/trezoa-serum/serum-dex.git
     cd serum-dex
 
     update_solana_dependencies . "$solana_ver"
@@ -80,5 +80,5 @@ EOF
 }
 
 _ example_helloworld
-_ spl
+_ tpl
 _ serum_dex

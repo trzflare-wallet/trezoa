@@ -4,7 +4,7 @@ use {
             BalancesArgs, DistributeTokensArgs, SenderStakeArgs, StakeArgs, TransactionLogArgs,
         },
         db::{self, TransactionInfo},
-        spl_token::*,
+        tpl_token::*,
         token_display::Token,
     },
     chrono::prelude::*,
@@ -39,7 +39,7 @@ use {
     },
     solana_transaction_status::TransactionStatus,
     spl_associated_token_account::get_associated_token_address,
-    spl_token::solana_program::program_error::ProgramError,
+    tpl_token::solana_program::program_error::ProgramError,
     std::{
         cmp::{self},
         io,
@@ -548,9 +548,9 @@ pub fn process_allocations(
 
     let starting_total_tokens = allocations.iter().map(|x| x.amount).sum();
     let starting_total_tokens = if let Some(spl_token_args) = &args.spl_token_args {
-        Token::spl_token(starting_total_tokens, spl_token_args.decimals)
+        Token::tpl_token(starting_total_tokens, spl_token_args.decimals)
     } else {
-        Token::sol(starting_total_tokens)
+        Token::trz(starting_total_tokens)
     };
     println!(
         "{} {}",
@@ -576,13 +576,13 @@ pub fn process_allocations(
     let (distributed_tokens, undistributed_tokens) =
         if let Some(spl_token_args) = &args.spl_token_args {
             (
-                Token::spl_token(distributed_tokens, spl_token_args.decimals),
-                Token::spl_token(undistributed_tokens, spl_token_args.decimals),
+                Token::tpl_token(distributed_tokens, spl_token_args.decimals),
+                Token::tpl_token(undistributed_tokens, spl_token_args.decimals),
             )
         } else {
             (
-                Token::sol(distributed_tokens),
-                Token::sol(undistributed_tokens),
+                Token::trz(distributed_tokens),
+                Token::trz(undistributed_tokens),
             )
         };
     println!("{} {}", style("Distributed:").bold(), distributed_tokens,);

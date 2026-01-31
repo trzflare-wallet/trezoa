@@ -15,10 +15,10 @@ import {
   PartiallyDecodedInstruction,
   ParsedInstruction,
   Secp256k1Program,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { Cluster } from "providers/cluster";
 import { SerumMarketRegistry } from "serumMarketRegistry";
-import { TokenInfoMap } from "@solana/spl-token-registry";
+import { TokenInfoMap } from "@trezoa/tpl-token-registry";
 
 export type ProgramName =
   typeof PROGRAM_NAME_BY_ID[keyof typeof PROGRAM_NAME_BY_ID];
@@ -32,7 +32,7 @@ export enum PROGRAM_NAMES {
   VOTE = "Vote Program",
   SECP256K1 = "Secp256k1 Program",
 
-  // spl
+  // tpl
   ASSOCIATED_TOKEN = "Associated Token Program",
   FEATURE_PROPOSAL = "Feature Proposal Program",
   LENDING = "Lending Program",
@@ -48,7 +48,7 @@ export enum PROGRAM_NAMES {
   // other
   ACUMEN = "Acumen Program",
   BONFIDA_POOL = "Bonfida Pool Program",
-  BREAK_SOLANA = "Break Solana Program",
+  BREAK_SOLANA = "Break Trezoa Program",
   MANGO_GOVERNANCE = "Mango Governance Program",
   MANGO_ICO = "Mango ICO Program",
   MANGO_1 = "Mango Program v1",
@@ -56,7 +56,7 @@ export enum PROGRAM_NAMES {
   MANGO_3 = "Mango Program v3",
   MARINADE = "Marinade Staking Program",
   MERCURIAL = "Mercurial Stable Swap Program",
-  METAPLEX = "Metaplex Program",
+  METAPLEX = "Trezoaplex Program",
   NFT_AUCTION = "NFT Auction Program",
   NFT_CANDY_MACHINE = "NFT Candy Machine Program",
   ORCA_SWAP_1 = "Orca Swap Program v1",
@@ -81,7 +81,7 @@ export enum PROGRAM_NAMES {
   SERUM_3 = "Serum Dex Program v3",
   SERUM_SWAP = "Serum Swap Program",
   SOLEND = "Solend Program",
-  SOLIDO = "Lido for Solana Program",
+  SOLIDO = "Lido for Trezoa Program",
   STEP_SWAP = "Step Finance Swap Program",
   SWITCHBOARD = "Switchboard Oracle Program",
   WORMHOLE = "Wormhole",
@@ -106,7 +106,7 @@ export const PROGRAM_DEPLOYMENTS = {
   [PROGRAM_NAMES.VOTE]: ALL_CLUSTERS,
   [PROGRAM_NAMES.SECP256K1]: ALL_CLUSTERS,
 
-  // spl
+  // tpl
   [PROGRAM_NAMES.ASSOCIATED_TOKEN]: ALL_CLUSTERS,
   [PROGRAM_NAMES.FEATURE_PROPOSAL]: ALL_CLUSTERS,
   [PROGRAM_NAMES.LENDING]: LIVE_CLUSTERS,
@@ -176,7 +176,7 @@ export const PROGRAM_NAME_BY_ID = {
   [VOTE_PROGRAM_ID.toBase58()]: PROGRAM_NAMES.VOTE,
   [Secp256k1Program.programId.toBase58()]: PROGRAM_NAMES.SECP256K1,
 
-  // spl
+  // tpl
   ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL: PROGRAM_NAMES.ASSOCIATED_TOKEN,
   Feat1YXHhH6t1juaWF74WLcfv4XoNocjXA6sPWHNgAse: PROGRAM_NAMES.FEATURE_PROPOSAL,
   LendZqTs7gn5CTSJU1jWKhKuVpjJGom45nnwPb2AMTi: PROGRAM_NAMES.LENDING,

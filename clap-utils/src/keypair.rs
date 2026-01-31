@@ -1,12 +1,12 @@
 //! Loading signers and keypairs from the command line.
 //!
 //! This module contains utilities for loading [Signer]s and [Keypair]s from
-//! standard signing sources, from the command line, as in the Solana CLI.
+//! standard signing sources, from the command line, as in the Trezoa CLI.
 //!
 //! The key function here is [`signer_from_path`], which loads a `Signer` from
 //! one of several possible sources by interpreting a "path" command line
 //! argument. Its documentation includes a description of all possible signing
-//! sources supported by the Solana CLI. Many other functions here are
+//! sources supported by the Trezoa CLI. Many other functions here are
 //! variations on, or delegate to, `signer_from_path`.
 
 use {
@@ -177,7 +177,7 @@ impl DefaultSigner {
                     std::io::Error::new(
                         std::io::ErrorKind::Other,
                         format!(
-                        "No default signer found, run \"solana-keygen new -o {}\" to create a new one",
+                        "No default signer found, run \"trezoa-keygen new -o {}\" to create a new one",
                         self.path
                     ),
                     )
@@ -775,7 +775,7 @@ pub fn signer_from_path_with_config(
         SignerSourceKind::Filepath(path) => match read_keypair_file(&path) {
             Err(e) => Err(std::io::Error::new(
                 std::io::ErrorKind::Other,
-                format!("could not read keypair file \"{}\". Run \"solana-keygen new\" to create a keypair file: {}", path, e),
+                format!("could not read keypair file \"{}\". Run \"trezoa-keygen new\" to create a keypair file: {}", path, e),
             )
             .into()),
             Ok(file) => Ok(Box::new(file)),
@@ -899,7 +899,7 @@ pub fn resolve_signer_from_path(
                 std::io::ErrorKind::Other,
                 format!(
                     "could not read keypair file \"{}\". \
-                    Run \"solana-keygen new\" to create a keypair file: {}",
+                    Run \"trezoa-keygen new\" to create a keypair file: {}",
                     path, e
                 ),
             )
@@ -1022,7 +1022,7 @@ pub fn keypair_from_path(
                 std::io::ErrorKind::Other,
                 format!(
                     "could not read keypair file \"{}\". \
-                    Run \"solana-keygen new\" to create a keypair file: {}",
+                    Run \"trezoa-keygen new\" to create a keypair file: {}",
                     path, e
                 ),
             )

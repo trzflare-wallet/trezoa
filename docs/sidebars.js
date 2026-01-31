@@ -7,7 +7,7 @@ module.exports = {
       {
         type: "category",
         label: "Web Wallets",
-        items: ["wallet-guide/web-wallets", "wallet-guide/solflare"],
+        items: ["wallet-guide/web-wallets", "wallet-guide/trzflare"],
       },
       {
         type: "category",
@@ -36,7 +36,7 @@ module.exports = {
     Staking: ["staking", "staking/stake-accounts"],
     "Command Line": [
       "cli",
-      "cli/install-solana-cli-tools",
+      "cli/install-trezoa-cli-tools",
       "cli/conventions",
       "cli/choose-a-cluster",
       "cli/transfer-tokens",

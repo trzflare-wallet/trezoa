@@ -136,8 +136,8 @@ fn make_create_message(
             )];
             if let Some(mint_address) = mint {
                 instructions.push(spl_token_instruction(
-                    spl_token::instruction::initialize_account(
-                        &spl_token::id(),
+                    tpl_token::instruction::initialize_account(
+                        &tpl_token::id(),
                         &spl_token_pubkey(&to_pubkey),
                         &spl_token_pubkey(&mint_address),
                         &spl_token_pubkey(&base_keypair.pubkey()),
@@ -161,12 +161,12 @@ fn make_close_message(
     max_closed: Arc<AtomicU64>,
     num_instructions: usize,
     balance: u64,
-    spl_token: bool,
+    tpl_token: bool,
 ) -> Message {
     let instructions: Vec<_> = (0..num_instructions)
         .into_iter()
         .filter_map(|_| {
-            let program_id = if spl_token {
+            let program_id = if tpl_token {
                 inline_spl_token::id()
             } else {
                 system_program::id()
@@ -179,10 +179,10 @@ fn make_close_message(
             let seed = max_closed.fetch_add(1, Ordering::Relaxed).to_string();
             let address =
                 Pubkey::create_with_seed(&base_keypair.pubkey(), &seed, &program_id).unwrap();
-            if spl_token {
+            if tpl_token {
                 Some(spl_token_instruction(
-                    spl_token::instruction::close_account(
-                        &spl_token::id(),
+                    tpl_token::instruction::close_account(
+                        &tpl_token::id(),
                         &spl_token_pubkey(&address),
                         &spl_token_pubkey(&keypair.pubkey()),
                         &spl_token_pubkey(&base_keypair.pubkey()),
@@ -476,7 +476,7 @@ fn run_accounts_bench(
 }
 
 fn main() {
-    solana_logger::setup_with_default("solana=info");
+    solana_logger::setup_with_default("trezoa=info");
     let matches = App::new(crate_name!())
         .about(crate_description!())
         .version(solana_version::version!())
@@ -665,7 +665,7 @@ pub mod test {
         solana_measure::measure::Measure,
         solana_sdk::{native_token::sol_to_lamports, poh_config::PohConfig},
         solana_test_validator::TestValidator,
-        spl_token::{
+        tpl_token::{
             solana_program::program_pack::Pack,
             state::{Account, Mint},
         },
@@ -759,8 +759,8 @@ pub mod test {
                     &inline_spl_token::id(),
                 ),
                 spl_token_instruction(
-                    spl_token::instruction::initialize_mint(
-                        &spl_token::id(),
+                    tpl_token::instruction::initialize_mint(
+                        &tpl_token::id(),
                         &spl_token_pubkey(&spl_mint_keypair.pubkey()),
                         &spl_token_pubkey(&spl_mint_keypair.pubkey()),
                         None,

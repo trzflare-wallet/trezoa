@@ -1,20 +1,20 @@
 [package]
-name = "solana-clap-utils"
+name = "trezoa-clap-utils"
 version = "1.10.0"
-description = "Solana utilities for the clap"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa utilities for the clap"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-clap-utils"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-clap-utils"
 edition = "2021"
 
 [dependencies]
 clap = "2.33.0"
 rpassword = "5.0"
-solana-perf = { path = "../perf", version = "=1.10.0" }
-solana-remote-wallet = { path = "../remote-wallet", version = "=1.10.0", default-features = false}
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-perf = { path = "../perf", version = "=1.10.0" }
+trezoa-remote-wallet = { path = "../remote-wallet", version = "=1.10.0", default-features = false}
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
 thiserror = "1.0.30"
 tiny-bip39 = "0.8.2"
 uriparse = "0.6.3"

@@ -1,9 +1,9 @@
 #pragma once
 /**
- * @brief Solana sha system call
+ * @brief Trezoa sha system call
  */
 
-#include <sol/types.h>
+#include <trz/types.h>
 
 #ifdef __cplusplus
 extern "C" {

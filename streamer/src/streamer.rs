@@ -107,7 +107,7 @@ pub fn receiver(
     assert!(!res.is_err(), "streamer::receiver set_read_timeout error");
     let exit = exit.clone();
     Builder::new()
-        .name("solana-receiver".to_string())
+        .name("trezoa-receiver".to_string())
         .spawn(move || {
             let _ = recv_loop(
                 &sock,
@@ -277,7 +277,7 @@ pub fn responder(
     stats_reporter_sender: Option<Sender<Box<dyn FnOnce() + Send>>>,
 ) -> JoinHandle<()> {
     Builder::new()
-        .name(format!("solana-responder-{}", name))
+        .name(format!("trezoa-responder-{}", name))
         .spawn(move || {
             let mut errors = 0;
             let mut last_error = None;

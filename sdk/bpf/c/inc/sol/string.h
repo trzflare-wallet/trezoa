@@ -1,9 +1,9 @@
 #pragma once
 /**
- * @brief Solana string and memory system calls and utilities
+ * @brief Trezoa string and memory system calls and utilities
  */
 
-#include <sol/types.h>
+#include <trz/types.h>
 
 #ifdef __cplusplus
 extern "C" {

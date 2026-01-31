@@ -112,9 +112,9 @@ impl AccountsDbPlugin for AccountsDbPluginPostgres {
     /// # Examples
     ///
     /// {
-    ///    "libpath": "/home/solana/target/release/libsolana_accountsdb_plugin_postgres.so",
+    ///    "libpath": "/home/trezoa/target/release/libsolana_accountsdb_plugin_postgres.so",
     ///    "host": "host_foo",
-    ///    "user": "solana",
+    ///    "user": "trezoa",
     ///    "threads": 10,
     ///    "accounts_selector" : {
     ///       "owners" : ["9oT9R5ZyRovSVnt37QvVoBttGpNqR3J7unkb567NP8k3"]

@@ -1,11 +1,11 @@
 [package]
-name = "solana-frozen-abi-macro"
+name = "trezoa-frozen-abi-macro"
 version = "1.10.0"
-description = "Solana Frozen ABI Macro"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-frozen-abi-macro"
+description = "Trezoa Frozen ABI Macro"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-frozen-abi-macro"
 license = "Apache-2.0"
 edition = "2021"
 

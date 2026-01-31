@@ -1,4 +1,4 @@
-// Partial SPL Token declarations inlined to avoid an external dependency on the spl-token crate
+// Partial TPL Token declarations inlined to avoid an external dependency on the tpl-token crate
 solana_sdk::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 
 pub(crate) mod new_token_program {
@@ -6,7 +6,7 @@ pub(crate) mod new_token_program {
 }
 
 /*
-    spl_token::state::Account {
+    tpl_token::state::Account {
         mint: Pubkey,
         owner: Pubkey,
         amount: u64,

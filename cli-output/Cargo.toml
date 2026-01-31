@@ -1,13 +1,13 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2021"
-name = "solana-cli-output"
+name = "trezoa-cli-output"
 description = "Blockchain, Rebuilt for Scale"
 version = "1.10.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-cli-output"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-cli-output"
 
 [dependencies]
 base64 = "0.13.0"
@@ -19,13 +19,13 @@ Inflector = "0.11.4"
 indicatif = "0.16.2"
 serde = "1.0.133"
 serde_json = "1.0.74"
-solana-account-decoder = { path = "../account-decoder", version = "=1.10.0" }
-solana-clap-utils = { path = "../clap-utils", version = "=1.10.0" }
-solana-client = { path = "../client", version = "=1.10.0" }
-solana-sdk = { path = "../sdk", version = "=1.10.0" }
-solana-transaction-status = { path = "../transaction-status", version = "=1.10.0" }
-solana-vote-program = { path = "../programs/vote", version = "=1.10.0" }
-spl-memo = { version = "=3.0.1", features = ["no-entrypoint"] }
+trezoa-account-decoder = { path = "../account-decoder", version = "=1.10.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "=1.10.0" }
+trezoa-client = { path = "../client", version = "=1.10.0" }
+trezoa-sdk = { path = "../sdk", version = "=1.10.0" }
+trezoa-transaction-status = { path = "../transaction-status", version = "=1.10.0" }
+trezoa-vote-program = { path = "../programs/vote", version = "=1.10.0" }
+tpl-memo = { version = "=3.0.1", features = ["no-entrypoint"] }
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]

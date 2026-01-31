@@ -1,18 +1,18 @@
 [package]
-name = "solana-bpf-rust-rand"
+name = "trezoa-bpf-rust-rand"
 version = "1.10.0"
-description = "Solana BPF test program written in Rust"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa BPF test program written in Rust"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-bpf-rust-rand"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-bpf-rust-rand"
 edition = "2021"
 
 [dependencies]
 getrandom = { version = "0.1.14", features = ["dummy"] }
 rand = "0.7"
-solana-program = { path = "../../../../sdk/program", version = "=1.10.0" }
+trezoa-program = { path = "../../../../sdk/program", version = "=1.10.0" }
 
 [lib]
 crate-type = ["cdylib"]

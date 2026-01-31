@@ -1,12 +1,12 @@
 [package]
-name = "solana-address-lookup-table-program"
+name = "trezoa-address-lookup-table-program"
 version = "1.10.0"
-description = "Solana address lookup table program"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa address lookup table program"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
-documentation = "https://docs.rs/solana-address-loookup-table-program"
+homepage = "https://trezoa.com/"
+documentation = "https://docs.rs/trezoa-address-loookup-table-program"
 edition = "2021"
 
 [dependencies]
@@ -16,10 +16,10 @@ log = "0.4.14"
 num-derive = "0.3"
 num-traits = "0.2"
 serde = { version = "1.0.133", features = ["derive"] }
-solana-frozen-abi = { path = "../../frozen-abi", version = "=1.10.0" }
-solana-frozen-abi-macro = { path = "../../frozen-abi/macro", version = "=1.10.0" }
-solana-program-runtime = { path = "../../program-runtime", version = "=1.10.0" }
-solana-sdk = { path = "../../sdk", version = "=1.10.0" }
+trezoa-frozen-abi = { path = "../../frozen-abi", version = "=1.10.0" }
+trezoa-frozen-abi-macro = { path = "../../frozen-abi/macro", version = "=1.10.0" }
+trezoa-program-runtime = { path = "../../program-runtime", version = "=1.10.0" }
+trezoa-sdk = { path = "../../sdk", version = "=1.10.0" }
 thiserror = "1.0"
 
 [build-dependencies]

@@ -1,15 +1,15 @@
 <p align="center">
-  <a href="https://solana.com">
-    <img alt="Solana" src="https://i.imgur.com/IKyzQ6T.png" width="250" />
+  <a href="https://trezoa.com">
+    <img alt="Trezoa" src="https://i.imgur.com/IKyzQ6T.png" width="250" />
   </a>
 </p>
 
-# Solana Program
+# Trezoa Program
 
-Use the Solana Program Crate to write on-chain programs in Rust.  If writing client-side applications, use the [Solana SDK Crate](https://crates.io/crates/solana-sdk) instead.
+Use the Trezoa Program Crate to write on-chain programs in Rust.  If writing client-side applications, use the [Trezoa SDK Crate](https://crates.io/crates/trezoa-sdk) instead.
 
-More information about Solana is available in the [Solana documentation](https://docs.solana.com/).
+More information about Trezoa is available in the [Trezoa documentation](https://docs.trezoa.com/).
 
-[Helloworld](https://github.com/solana-labs/example-helloworld) and the [Solana Program Library](https://github.com/solana-labs/solana-program-library) provide examples of how to use this crate.
+[Helloworld](https://github.com/trezoa-team/example-helloworld) and the [Trezoa Program Library](https://github.com/trezoa-team/trezoa-program-library) provide examples of how to use this crate.
 
 Still have questions?  Ask us on [Discord](https://discordapp.com/invite/pquxPsq)

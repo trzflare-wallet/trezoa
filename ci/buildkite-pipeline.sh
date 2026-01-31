@@ -108,7 +108,7 @@ EOF
 
 trigger_secondary_step() {
   cat  >> "$output_file" <<"EOF"
-  - trigger: "solana-secondary"
+  - trigger: "trezoa-secondary"
     branches: "!pull/*"
     async: true
     build:
@@ -240,16 +240,16 @@ EOF
              ^fetch-perf-libs.sh \
              ^programs/ \
              ^sdk/ \
-             ^scripts/build-downstream-anchor-projects.sh \
+             ^scripts/build-downstream-trezoaanchor-projects.sh \
       ; then
     cat >> "$output_file" <<"EOF"
-  - command: "scripts/build-downstream-anchor-projects.sh"
-    name: "downstream-anchor-projects"
+  - command: "scripts/build-downstream-trezoaanchor-projects.sh"
+    name: "downstream-trezoaanchor-projects"
     timeout_in_minutes: 10
 EOF
   else
     annotate --style info \
-      "downstream-anchor-projects skipped as no relevant files were modified"
+      "downstream-trezoaanchor-projects skipped as no relevant files were modified"
   fi
 
   # Wasm support
@@ -316,7 +316,7 @@ if [[ -n $BUILDKITE_TAG ]]; then
   start_pipeline "Tag pipeline for $BUILDKITE_TAG"
 
   annotate --style info --context release-tag \
-    "https://github.com/solana-labs/solana/releases/$BUILDKITE_TAG"
+    "https://github.com/trezoa-team/trezoa/releases/$BUILDKITE_TAG"
 
   # Jump directly to the secondary build to publish release artifacts quickly
   trigger_secondary_step
@@ -334,7 +334,7 @@ if [[ $BUILDKITE_BRANCH =~ ^pull ]]; then
 
   # Add helpful link back to the corresponding Github Pull Request
   annotate --style info --context pr-backlink \
-    "Github Pull Request: https://github.com/solana-labs/solana/$BUILDKITE_BRANCH"
+    "Github Pull Request: https://github.com/trezoa-team/trezoa/$BUILDKITE_BRANCH"
 
   if [[ $GITHUB_USER = "dependabot[bot]" ]]; then
     command_step dependabot "ci/dependabot-pr.sh" 5

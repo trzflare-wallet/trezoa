@@ -11,7 +11,7 @@ use {
         account::{AccountSharedData, ReadableAccount},
         pubkey::Pubkey,
     },
-    spl_token::{solana_program::program_pack::Pack, state::Mint},
+    tpl_token::{solana_program::program_pack::Pack, state::Mint},
     std::{collections::HashMap, sync::Arc},
 };
 
@@ -75,7 +75,7 @@ where
 /// program_id) and decimals
 pub fn get_mint_owner_and_decimals(bank: &Arc<Bank>, mint: &Pubkey) -> Result<(Pubkey, u8)> {
     if mint == &spl_token_native_mint() {
-        Ok((spl_token_id(), spl_token::native_mint::DECIMALS))
+        Ok((spl_token_id(), tpl_token::native_mint::DECIMALS))
     } else {
         let mint_account = bank.get_account(mint).ok_or_else(|| {
             Error::invalid_params("Invalid param: could not find mint".to_string())

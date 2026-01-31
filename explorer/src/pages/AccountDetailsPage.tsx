@@ -1,5 +1,5 @@
 import React from "react";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import { CacheEntry, FetchStatus } from "providers/cache";
 import {
   useFetchAccountInfo,
@@ -44,7 +44,7 @@ import isMetaplexNFT from "providers/accounts/utils/isMetaplexNFT";
 const IDENTICON_WIDTH = 64;
 
 const TABS_LOOKUP: { [id: string]: Tab[] } = {
-  "spl-token:mint": [
+  "tpl-token:mint": [
     {
       slug: "transfers",
       title: "Transfers",
@@ -61,7 +61,7 @@ const TABS_LOOKUP: { [id: string]: Tab[] } = {
       path: "/largest",
     },
   ],
-  "spl-token:mint:metaplexNFT": [
+  "tpl-token:mint:metaplexNFT": [
     {
       slug: "metadata",
       title: "Metadata",
@@ -111,7 +111,7 @@ const TABS_LOOKUP: { [id: string]: Tab[] } = {
 };
 
 const TOKEN_TABS_HIDDEN = [
-  "spl-token:mint",
+  "tpl-token:mint",
   "config",
   "vote",
   "sysvar",
@@ -164,7 +164,7 @@ export function AccountHeader({
   const mintInfo = useMintAccountInfo(address);
   const account = info?.data;
   const data = account?.details?.data;
-  const isToken = data?.program === "spl-token" && data?.parsed.type === "mint";
+  const isToken = data?.program === "tpl-token" && data?.parsed.type === "mint";
 
   if (isMetaplexNFT(data, mintInfo)) {
     return (
@@ -253,7 +253,7 @@ function DetailsSections({
       {flaggedAccounts.has(address) && (
         <div className="alert alert-danger alert-scam" role="alert">
           Warning! This account has been flagged by the community as a scam
-          account. Please be cautious sending SOL to this account.
+          account. Please be cautious sending TRZ to this account.
         </div>
       )}
       {<InfoSection account={account} />}
@@ -282,7 +282,7 @@ function InfoSection({ account }: { account: Account }) {
         stakeAccountType={data.parsed.type}
       />
     );
-  } else if (data && data.program === "spl-token") {
+  } else if (data && data.program === "tpl-token") {
     return <TokenAccountSection account={account} tokenAccount={data.parsed} />;
   } else if (data && data.program === "nonce") {
     return <NonceAccountSection account={account} nonceAccount={data.parsed} />;
@@ -415,10 +415,10 @@ function getTabs(data?: ProgramData): Tab[] {
     tabs.push(...TABS_LOOKUP[programTypeKey]);
   }
 
-  // Add the key for Metaplex NFTs
+  // Add the key for Trezoaplex NFTs
   if (
     data &&
-    programTypeKey === "spl-token:mint" &&
+    programTypeKey === "tpl-token:mint" &&
     (data as TokenProgramData).nftData
   ) {
     tabs.push(...TABS_LOOKUP[`${programTypeKey}:metaplexNFT`]);

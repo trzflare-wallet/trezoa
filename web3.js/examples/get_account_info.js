@@ -1,4 +1,4 @@
-import * as web3 from '@solana/web3.js';
+import * as web3 from '@trezoa/web3.js';
 
 (async () => {
   // Connect to cluster
@@ -7,7 +7,7 @@ import * as web3 from '@solana/web3.js';
     'confirmed',
   );
 
-  // Generate a new wallet keypair and airdrop SOL
+  // Generate a new wallet keypair and airdrop TRZ
   var wallet = web3.Keypair.generate();
   var airdropSignature = await connection.requestAirdrop(
     wallet.publicKey,

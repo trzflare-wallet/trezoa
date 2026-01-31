@@ -1,4 +1,4 @@
-//! Solana Rust-based BPF program utility functions and types
+//! Trezoa Rust-based BPF program utility functions and types
 
 extern crate solana_program;
 

@@ -595,7 +595,7 @@ pub mod read_modify_write_rule {
 pub struct ReadRowsRequest {
     /// Required. The unique name of the table from which to read.
     /// Values are of the form
-    /// `projects/<project>/instances/<instance>/tables/<table>`.
+    /// `projects/<trezoa>/instances/<instance>/tables/<table>`.
     #[prost(string, tag = "1")]
     pub table_name: ::prost::alloc::string::String,
     /// This value specifies routing for replication. If not specified, the
@@ -710,7 +710,7 @@ pub mod read_rows_response {
 pub struct SampleRowKeysRequest {
     /// Required. The unique name of the table from which to sample row keys.
     /// Values are of the form
-    /// `projects/<project>/instances/<instance>/tables/<table>`.
+    /// `projects/<trezoa>/instances/<instance>/tables/<table>`.
     #[prost(string, tag = "1")]
     pub table_name: ::prost::alloc::string::String,
     /// This value specifies routing for replication. If not specified, the
@@ -742,7 +742,7 @@ pub struct SampleRowKeysResponse {
 pub struct MutateRowRequest {
     /// Required. The unique name of the table to which the mutation should be applied.
     /// Values are of the form
-    /// `projects/<project>/instances/<instance>/tables/<table>`.
+    /// `projects/<trezoa>/instances/<instance>/tables/<table>`.
     #[prost(string, tag = "1")]
     pub table_name: ::prost::alloc::string::String,
     /// This value specifies routing for replication. If not specified, the
@@ -825,7 +825,7 @@ pub struct CheckAndMutateRowRequest {
     /// Required. The unique name of the table to which the conditional mutation should be
     /// applied.
     /// Values are of the form
-    /// `projects/<project>/instances/<instance>/tables/<table>`.
+    /// `projects/<trezoa>/instances/<instance>/tables/<table>`.
     #[prost(string, tag = "1")]
     pub table_name: ::prost::alloc::string::String,
     /// This value specifies routing for replication. If not specified, the
@@ -870,7 +870,7 @@ pub struct ReadModifyWriteRowRequest {
     /// Required. The unique name of the table to which the read/modify/write rules should be
     /// applied.
     /// Values are of the form
-    /// `projects/<project>/instances/<instance>/tables/<table>`.
+    /// `projects/<trezoa>/instances/<instance>/tables/<table>`.
     #[prost(string, tag = "1")]
     pub table_name: ::prost::alloc::string::String,
     /// This value specifies routing for replication. If not specified, the
