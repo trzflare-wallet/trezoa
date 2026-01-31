@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://trezoa.com">
-    <img alt="Trezoa" src="https://i.imgur.com/IKyzQ6T.png" width="250" />
+    <img alt="Trezoa" src="https://i.imgur.com/nGubBV8.jpeg" width="250" />
   </a>
 </p>
 

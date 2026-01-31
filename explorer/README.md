@@ -1,5 +1,5 @@
 <p align="center">
-    <img alt="Trezoa" src="https://i.imgur.com/IKyzQ6T.png" width="250" />
+    <img alt="Trezoa" src="https://i.imgur.com/nGubBV8.jpeg" width="250" />
 </p>
 
 # Trezoa Explorer
